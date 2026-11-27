@@ -1,6 +1,6 @@
 # dotfiles
 
-Fish shell + Claude Code config.
+Fish shell, Ghostty, Zed + Claude Code config.
 
 ## Setup on a new machine
 
@@ -30,6 +30,14 @@ fisher update
 | `CLAUDE.md` | Global instructions for Claude |
 | `hooks/claude-island-state.py` | Notification/status hook script |
 | `statusline-command.sh` | Status line display script |
+
+### zed/
+| File | Purpose |
+|------|---------|
+| `settings.json` | Editor settings: fonts, theme, language servers (ty, ruff, biome), format-on-save |
+| `tasks.json` | Command-palette tasks (uv/bun run, ruff, marimo) |
+
+Extensions listed in `auto_install_extensions` install automatically on first launch.
 
 ## What's NOT included
 

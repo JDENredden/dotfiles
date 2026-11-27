@@ -60,6 +60,12 @@ echo "=== ghostty ==="
 link $DOTFILES/ghostty/config ~/.config/ghostty/config
 
 echo ""
+echo "=== zed ==="
+# Extensions (biome, astro, fish) install themselves via auto_install_extensions
+link $DOTFILES/zed/settings.json ~/.config/zed/settings.json
+link $DOTFILES/zed/tasks.json ~/.config/zed/tasks.json
+
+echo ""
 echo "=== tide ==="
 # tide config is stored as universal variables — source the script to apply them
 source $DOTFILES/fish/tide.fish

@@ -1,0 +1,48 @@
+[
+  {
+    "label": "Python: Run current file",
+    "command": "uv run \"$ZED_FILE\"",
+    "use_new_terminal": false,
+    "tags": ["python-file"]
+  },
+  {
+    "label": "Python: Ruff check",
+    "command": "ruff check .",
+    "use_new_terminal": false
+  },
+  {
+    "label": "Python: Ruff fix",
+    "command": "ruff check --fix .",
+    "use_new_terminal": false
+  },
+  {
+    "label": "Bun: Dev server",
+    "command": "bun run dev",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Bun: Install",
+    "command": "bun install",
+    "use_new_terminal": false,
+    "hide": "on_success"
+  },
+  {
+    "label": "Bun: Run current file",
+    "command": "bun run \"$ZED_FILE\"",
+    "use_new_terminal": false
+  },
+  {
+    "label": "Bun: Test",
+    "command": "bun test",
+    "use_new_terminal": false
+  },
+  {
+    // Opens the current file as a live marimo notebook in the browser;
+    // --watch reloads it whenever you save in Zed. Close the tab to stop.
+    "label": "marimo: Edit current file",
+    "command": "uv run marimo edit --watch \"$ZED_FILE\"",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false
+  }
+]

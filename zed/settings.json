@@ -1,0 +1,217 @@
+{
+  // Zed installs these extensions automatically if missing
+  "cli_default_open_behavior": "existing_window",
+  "auto_install_extensions": {
+    "biome": true,
+    "astro": true,
+    "fish": true
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "edit_predictions": {
+    "provider": "zed"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+      "default_model": "default",
+      "default_config_options": {
+        "model": "sonnet"
+      }
+    }
+  },
+  "agent": {
+    "dock": "right",
+    "default_profile": "write",
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "claude-sonnet-5-5"
+    },
+  },
+  // Hide the LSP status spinner in the status bar (distracting)
+  "global_lsp_settings": {
+    "button": false
+  },
+  "telemetry": {
+    "metrics": false
+  },
+  "icon_theme": "Catppuccin Mocha",
+  "theme": "Catppuccin Mocha",
+  "active_pane_modifiers": {
+    "border_size": 1.0
+  },
+  "ui_font_size": 14,
+  // ".SystemUIFont" = macOS system font (SF Pro); editor stays Berkeley Mono
+  "ui_font_family": ".SystemUIFont",
+  "buffer_font_size": 13,
+  "buffer_font_family": "Berkeley Mono",
+  "buffer_font_fallbacks": ["BerkeleyMono Nerd Font"],
+  "cursor_shape": "block",
+  "scroll_beyond_last_line": "vertical_scroll_margin",
+  "vertical_scroll_margin": 10,
+  "soft_wrap": "bounded",
+  // Inline blame pushes long lines past the pane edge (sideways scrolling).
+  // Use "git: blame" from the command palette for a gutter column instead.
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+  "terminal": {
+    "dock": "right",
+    // Run fish as a login shell, like Ghostty does on macOS
+    "shell": {
+      "with_arguments": {
+        "program": "/opt/homebrew/bin/fish",
+        "args": ["--login"]
+      }
+    },
+    "font_family": "BerkeleyMono Nerd Font",
+    "font_size": 13,
+    "font_features": { "calt": true },
+    "line_height": "standard",
+    // Mirror Ghostty: blinking block cursor, copy-on-select, big scrollback
+    "cursor_shape": "block",
+    "blinking": "on",
+    "copy_on_select": true,
+    "max_scroll_history_lines": 100000,
+    // Option key sends Alt/Meta (for word-jumping etc. in fish)
+    "option_as_meta": true
+  },
+  // This list REPLACES Zed's defaults, so .DS_Store is re-added by hand.
+  // node_modules/.venv stay visible (greyed out via .gitignore) so you
+  // can search library code.
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.DS_Store",
+    "**/.mypy_cache",
+    "**/.ruff_cache",
+    "**/__pycache__",
+    "**/dist",
+    "**/build"
+  ],
+  "languages": {
+    "Python": {
+      // ty = type checking, ruff = lint/format. Listing servers explicitly
+      // (no "...") means pyright and other defaults don't run.
+      "language_servers": ["ty", "ruff"],
+      // Soft-wrap at ruff's 88 limit instead of Zed's default 80
+      "preferred_line_length": 88,
+      "format_on_save": "on",
+      "formatter": [
+        {
+          "code_action": "source.organizeImports.ruff"
+        },
+        {
+          "code_action": "source.fixAll.ruff"
+        },
+        {
+          "language_server": {
+            "name": "ruff"
+          }
+        }
+      ]
+    },
+    "JavaScript": {
+      // "..." = keep Zed's default servers (e.g. TypeScript types) alongside biome
+      // "!eslint" = skip ESLint, since biome already lints
+      "language_servers": ["biome", "!eslint", "..."],
+      "format_on_save": "on",
+      // Runs in order on save: sort imports, apply safe lint fixes, format
+      "formatter": [
+        { "code_action": "source.organizeImports.biome" },
+        { "code_action": "source.fixAll.biome" },
+        { "language_server": { "name": "biome" } }
+      ]
+    },
+    "TypeScript": {
+      // "..." = keep Zed's default servers (e.g. TypeScript types) alongside biome
+      // "!eslint" = skip ESLint, since biome already lints
+      "language_servers": ["biome", "!eslint", "..."],
+      "format_on_save": "on",
+      // Runs in order on save: sort imports, apply safe lint fixes, format
+      "formatter": [
+        { "code_action": "source.organizeImports.biome" },
+        { "code_action": "source.fixAll.biome" },
+        { "language_server": { "name": "biome" } }
+      ]
+    },
+    "TSX": {
+      // "..." = keep Zed's default servers (e.g. TypeScript types) alongside biome
+      // "!eslint" = skip ESLint, since biome already lints
+      "language_servers": ["biome", "!eslint", "..."],
+      "format_on_save": "on",
+      // Runs in order on save: sort imports, apply safe lint fixes, format
+      "formatter": [
+        { "code_action": "source.organizeImports.biome" },
+        { "code_action": "source.fixAll.biome" },
+        { "language_server": { "name": "biome" } }
+      ]
+    },
+    "Astro": {
+      // "..." = keep Zed's default servers (e.g. TypeScript types) alongside biome
+      // "!eslint" = skip ESLint, since biome already lints
+      "language_servers": ["biome", "!eslint", "..."],
+      "format_on_save": "on",
+      // Runs in order on save: sort imports, apply safe lint fixes, format
+      "formatter": [
+        { "code_action": "source.organizeImports.biome" },
+        { "code_action": "source.fixAll.biome" },
+        { "language_server": { "name": "biome" } }
+      ]
+    },
+    // JSON/CSS: biome formats; "..." keeps the default servers for
+    // autocomplete (e.g. package.json/tsconfig schemas, CSS properties)
+    "JSON": {
+      "language_servers": ["biome", "..."],
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "JSONC": {
+      "language_servers": ["biome", "..."],
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "CSS": {
+      "language_servers": ["biome", "..."],
+      "format_on_save": "on",
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    }
+  },
+  "lsp": {
+    "ruff": {
+      "initialization_options": {
+        "settings": {
+          // Black default; a project's pyproject.toml wins over these settings
+          "lineLength": 88,
+          "configurationPreference": "filesystemFirst",
+          "lint": {
+            "extendSelect": ["I"]
+          }
+        }
+      }
+    }
+  }
+}
