@@ -26,6 +26,7 @@ copy-on-select = clipboard
 
 # Scrollback
 scrollback-limit = 100000
+scroll-to-bottom = keystroke
 
 # macOS
 macos-option-as-alt = true
