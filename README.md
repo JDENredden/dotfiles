@@ -39,6 +39,17 @@ fisher update
 
 Extensions listed in `auto_install_extensions` install automatically on first launch.
 
+### git/
+| File | Purpose |
+|------|---------|
+| `gitconfig` | Identity, delta pager, pull/push defaults |
+| `ignore` | Global gitignore (e.g. `.claude/settings.local.json` in every repo) |
+
+### bat/
+| File | Purpose |
+|------|---------|
+| `config` | Catppuccin Mocha theme |
+
 ## What's NOT included
 
 - `fish_variables` — machine-specific universal variables (set manually)

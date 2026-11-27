@@ -54,6 +54,11 @@ end
 echo ""
 echo "=== git ==="
 link $DOTFILES/git/gitconfig ~/.gitconfig
+link $DOTFILES/git/ignore ~/.config/git/ignore  # global gitignore
+
+echo ""
+echo "=== bat ==="
+link $DOTFILES/bat/config ~/.config/bat/config
 
 echo ""
 echo "=== ghostty ==="
