@@ -5,7 +5,7 @@
 - Package manager: brew (for Mac packages)
 
 ## Python
-- Python 3.14 (via Homebrew)
+- System Python 3.14 (via Homebrew); each project pins its own version, which `uv run` uses
 - Prefer Python for scripts
 - Always use `uv` to run Python (e.g., `uv run script.py`)
 - Formatting: ruff with black defaults
@@ -23,6 +23,12 @@
 - Concise answers with brief explanations (not verbose)
 - Skill level: low-to-intermediate coder
 - Explain *why* things work, not just *what* — help me learn
+
+## Models
+- Main session: `opusplan` (Opus in plan mode, Sonnet otherwise). Each switch changes model and restarts the prompt cache, so plan in one go and avoid toggling plan mode back and forth
+- Advisor: Opus; call it before starting an approach, when stuck, and before declaring done. Whether it saves money versus running Opus throughout is unproven (Anthropic's cost doc measured pairings at ~2x executor cost for a small gain), so check how often it is consulted
+- Subagents: only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
+- Effort: `high` default; try `medium` and compare; drop to `low` for quick iteration (fewer advisor calls); avoid `max`
 
 ## Code Style
 - Add comments to explain logic
