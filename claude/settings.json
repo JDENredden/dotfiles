@@ -10,18 +10,16 @@
       "Bash(git diff*)",
       "Bash(git branch*)",
       "Bash(uv *)",
-      "Bash(python3 *)",
       "Bash(ruff *)",
       "Bash(which *)",
       "Bash(ls *)",
-      "Bash(fish -c *)",
       "WebFetch"
     ],
     "deny": [
       "Read(~/.ssh/*)",
       "Read(**/.dev.vars)"
     ],
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "auto"
   },
   "model": "opus",
   "disabledMcpjsonServers": [
