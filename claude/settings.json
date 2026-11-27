@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "0"
   },
   "permissions": {
     "allow": [
@@ -19,10 +19,16 @@
     ],
     "deny": [
       "Read(~/.ssh/*)",
-      "Read(~/.env)"
+      "Read(**/.dev.vars)"
     ],
     "defaultMode": "bypassPermissions"
   },
+  "model": "opus",
+  "disabledMcpjsonServers": [
+    "claude_ai_Gmail",
+    "claude_ai_Homey",
+    "claude_ai_Tripsy"
+  ],
   "hooks": {
     "Notification": [
       {
@@ -145,11 +151,18 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true
   },
-  "effortLevel": "medium",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "fable",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "model": "opus"
+  "agentPushNotifEnabled": true
 }
