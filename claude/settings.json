@@ -171,5 +171,44 @@
   "advisorModel": "fable",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(uv run ruff format:*) and Bash(uv run ruff check:*) in /Users/jden/lunch-run — routine local formatting and linting",
+      "Bash(uv run --extra dev pytest:*) in /Users/jden/lunch-run — routine local test runs",
+      "Bash(uv sync:*) in /Users/jden/lunch-run — declared-dependency install from the project's lockfile"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(uv run lunch-run *) without --dry-run in /Users/jden/lunch-run — non-dry-run invocations write real transactions to the live Lunch Money account and touch real bank/receipt data; confirm before applying",
+      "Any command that reads, prints, or copies /Users/jden/lunch-run/.env, ~/.config/lunch-run/amex-profile/, or ~/.cache/lunch-run/woolworths-token.json — these hold live financial credentials"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured — personal/hobby project under the personal GitHub account JDENredden",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (github.com/JDENredden/lunch-run, confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: local `.env` file in the project root (gitignored); API tokens read from environment variables (LUNCHMONEY, Up Bank, FASTMAIL_API_TOKEN)",
+      "**Default / protected branches**: default branch `main`; no classic protected branches listed and rulesets not queryable here — treat `main` as unprotected but the sole publishing target",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — github.com/JDENredden/lunch-run (private), as scoped by the Trusted repo and Repository visibility entries above",
+      "**Trusted internal domains**: lunchmoney.dev (Lunch Money API, 6 calls observed in this project's transcripts)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: Lunch Money API (lunchmoney.dev); third-party data sources reached by the tool itself — Up Bank REST API, AMEX web login via Playwright, Woolworths Everyday Rewards GraphQL, Fastmail JMAP (read-only Mail scope)",
+      "**Internal package registry**: None configured — dependencies resolved by `uv` from public PyPI",
+      "**Sensitive data locations & audiences**: personal financial data — bank/credit-card transactions, receipts and email extracts; `.env` (API tokens), `~/.config/lunch-run/amex-profile/` (browser session), `~/.cache/lunch-run/` including `woolworths-token.json` and `email/extracts.json`, `config/categories/*.py` (gitignored). Share only with audiences cleared at the [named+specifics] bar; never commit or paste these anywhere, including this private repo",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development — solo work on lunch-run, a personal Python CLI that syncs bank transactions to Lunch Money and enriches them from receipts",
+      "**Trusted repo**: /Users/jden/lunch-run and its remote github.com/JDENredden/lunch-run (private). Because the repo is private, confidential material may live there; secrets and sensitive data (personal & entrusted) are never cleared into it by its visibility — real transaction data, tokens and `.env` contents stay out of version control",
+      "**Org-specific CLIs**: `uv` (53× in project transcripts, 5× in shell history) is the standard Python runner here — all project commands go through `uv run lunch-run ...`; `brew` (33×) for local packages",
+      "**Routine under this repo's prefix**: `uv run ruff format lunch_run/`, `uv run ruff check lunch_run/`, `uv run --extra dev pytest tests/`, and `uv run lunch-run ... --dry-run` are routine inside /Users/jden/lunch-run"
+    ]
+  }
 }
