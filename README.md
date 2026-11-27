@@ -6,7 +6,8 @@ Fish shell, Ghostty, Zed + Claude Code config.
 
 ```fish
 git clone <your-repo-url> ~/dotfiles
-fish ~/dotfiles/install.fish
+brew bundle --file ~/dotfiles/Brewfile   # CLI tools + the apps these configs need
+fish ~/dotfiles/install.fish             # symlinks, uv tools (ty, marimo), tide, fisher
 ```
 
 Then reinstall fish plugins:

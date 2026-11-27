@@ -65,6 +65,17 @@ echo "=== ghostty ==="
 link $DOTFILES/ghostty/config ~/.config/ghostty/config
 
 echo ""
+echo "=== uv tools ==="
+# Python CLIs installed by uv (not Homebrew); re-running just skips installed ones
+if type -q uv
+    for tool in ty marimo
+        uv tool install --quiet $tool && echo "  ok: $tool"
+    end
+else
+    echo "  skip: uv not installed (run 'brew bundle' first)"
+end
+
+echo ""
 echo "=== zed ==="
 # Extensions (biome, astro, fish) install themselves via auto_install_extensions
 link $DOTFILES/zed/settings.json ~/.config/zed/settings.json
