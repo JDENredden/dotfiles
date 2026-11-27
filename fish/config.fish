@@ -25,6 +25,7 @@ test -d ~/.lmstudio/bin
 # ─────────────────────────────────────────────────────────────
 set -gx EDITOR cot
 set -gx HOMEBREW_NO_ENV_HINTS 1
+set -gx HOMEBREW_CLEANUP_MAX_AGE_DAYS 3
 # Secretive SSH agent — only override the default agent if its socket is
 # actually there, otherwise ssh falls back to the launchd agent. Setting this
 # unconditionally breaks ssh entirely on a machine without Secretive installed.
@@ -76,3 +77,8 @@ if status is-interactive
     abbr -a lg lazygit
 end
 
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :
+fish_add_path ~/.local/bin
