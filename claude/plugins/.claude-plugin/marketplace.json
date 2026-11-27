@@ -1,0 +1,14 @@
+{
+  "name": "dotfiles",
+  "owner": { "name": "Jden Redden" },
+  "description": "Personal Claude Code plugins kept in dotfiles",
+  "plugins": [
+    {
+      "name": "ty-lsp",
+      "source": "./ty-lsp",
+      "description": "Python code intelligence via Astral's ty (matches Zed)",
+      "version": "0.1.0",
+      "category": "development"
+    }
+  ]
+}

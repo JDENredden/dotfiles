@@ -31,6 +31,8 @@ fisher update
 | `CLAUDE.md` | Global instructions for Claude |
 | `hooks/claude-island-state.py` | Notification/status hook script |
 | `statusline-command.sh` | Status line display script |
+| `plugins/` | Local plugin marketplace (`dotfiles`), registered in `settings.json` |
+| `plugins/ty-lsp/` | Python code intelligence via ty, so Claude matches Zed (replaces pyright-lsp) |
 
 ### zed/
 | File | Purpose |

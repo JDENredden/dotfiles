@@ -23,7 +23,6 @@ brew "uv"               # Python runner (required by CLAUDE.md)
 brew "ruff"             # Python linter
 brew "biome"            # JS/TS formatter
 brew "node"             # Node.js
-brew "pyright"          # needed by Claude Code's pyright-lsp plugin
 
 # System
 brew "btop"             # resource monitor
