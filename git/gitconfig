@@ -1,16 +1,30 @@
 [user]
 	name = Jden Redden
-	email = 672800+JDENredden@users.noreply.github.com
+	email = iam@jden.me
+[filter "lfs"]
+	# Git LFS: stores large files (images, models) outside normal git history
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
 [core]
+	# delta = nicer, syntax-highlighted diffs in git diff/log/show
 	pager = delta
 [interactive]
 	diffFilter = delta --color-only
 [delta]
-	navigate = true
-	line-numbers = true
+	navigate = true          # n/N jumps between files in a diff
+	line-numbers = true      # one column with line numbers (fits narrow panes)
 	syntax-theme = Catppuccin Mocha
-	hyperlinks = true
+	hyperlinks = true        # cmd-click file paths in the terminal
 [merge]
+	# zdiff3: conflicts also show the original text, so you can see what each side changed
 	conflictstyle = zdiff3
 [diff]
-	colorMoved = default
+	colorMoved = default     # moved lines shown in a different colour than added/removed
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true            # pull replays your commits on top instead of making merge commits
+[push]
+	autoSetupRemote = true   # first push of a new branch sets its upstream automatically
