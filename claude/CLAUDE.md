@@ -25,7 +25,7 @@
 - Explain *why* things work, not just *what* — help me learn
 
 ## Models
-- Main session: `opusplan` (Opus in plan mode, Sonnet otherwise). Each switch changes model and restarts the prompt cache, so plan in one go and avoid toggling plan mode back and forth
+- Main session: Sonnet 5.5 at high effort by default; I switch to Opus manually when a task needs it
 - Advisor: Opus; call it before starting a multi-step approach and when stuck. Don't call it just to confirm work is done, or for lookups and one-line edits. Whether it saves money versus running Opus throughout is unproven (Anthropic's cost doc measured pairings at ~2x executor cost for a small gain), so check how often it is consulted
 - Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
 - Effort: `high` default; try `medium` and compare; drop to `low` for quick iteration (fewer advisor calls); avoid `max`

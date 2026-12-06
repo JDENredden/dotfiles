@@ -21,7 +21,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "sonnet",
   "disabledMcpjsonServers": [
     "claude_ai_Gmail",
     "claude_ai_Homey",
