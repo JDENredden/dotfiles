@@ -31,7 +31,7 @@
 - Effort: `high` default; try `medium` and compare; drop to `low` for quick iteration (fewer advisor calls); avoid `max`
 
 ## Delegation (T3 Code)
-- When the `delegate_task` tool is available (running inside T3 Code), hand off delegable work to OpenCode (providerInstanceId "opencode") instead of native Claude subagents:
+- When the `delegate_task` tool is available (running inside T3 Code), route delegable work by type (OpenCode models via providerInstanceId "opencode"):
   - Mechanical/bulk edits, simple research: opencode/deepseek-v4.1-flash
   - Implementation, tests: opencode-go/qwen4-max
   - Independent review: native Sonnet 5.5 subagent (different model family from the implementer)
