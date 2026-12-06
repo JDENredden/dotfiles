@@ -27,8 +27,17 @@
 ## Models
 - Main session: `opusplan` (Opus in plan mode, Sonnet otherwise). Each switch changes model and restarts the prompt cache, so plan in one go and avoid toggling plan mode back and forth
 - Advisor: Opus; call it before starting an approach, when stuck, and before declaring done. Whether it saves money versus running Opus throughout is unproven (Anthropic's cost doc measured pairings at ~2x executor cost for a small gain), so check how often it is consulted
-- Subagents: only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
+- Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
 - Effort: `high` default; try `medium` and compare; drop to `low` for quick iteration (fewer advisor calls); avoid `max`
+
+## Delegation (T3 Code)
+- When the `delegate_task` tool is available (running inside T3 Code), hand off delegable work to OpenCode (providerInstanceId "opencode") instead of native Claude subagents:
+  - Mechanical/bulk edits, simple research: opencode/deepseek-v4.1-flash
+  - Implementation, tests, independent review: opencode/deepseek-v4-pro
+- Keep planning and subtle debugging in the main Claude thread.
+- Parallel implementation tasks: isolation "worktree", one per task.
+- If OpenCode or the model is unavailable, tell me; don't fall back to another provider.
+- Outside T3 (no `delegate_task`): use native subagents per the Models section.
 
 ## Code Style
 - Add comments to explain logic
