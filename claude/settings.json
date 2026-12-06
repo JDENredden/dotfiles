@@ -151,7 +151,8 @@
   "enabledPlugins": {
     "chrome-devtools-mcp@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
-    "ty-lsp@dotfiles": true
+    "ty-lsp@dotfiles": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "dotfiles": {
