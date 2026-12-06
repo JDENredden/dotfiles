@@ -26,6 +26,7 @@ brew "node"             # Node.js
 
 # System
 brew "btop"             # resource monitor
+brew "asimov"           # exclude dev deps from Time Machine (asimov/config)
 brew "curl"
 
 # Apps these dotfiles configure or depend on

@@ -65,6 +65,11 @@ echo "=== ghostty ==="
 link $DOTFILES/ghostty/config ~/.config/ghostty/config
 
 echo ""
+echo "=== asimov ==="
+# Extra sentinels (e.g. Claude worktrees) so asimov excludes them from Time Machine
+link $DOTFILES/asimov/config ~/.config/asimov/config
+
+echo ""
 echo "=== uv tools ==="
 # Python CLIs installed by uv (not Homebrew); re-running just skips installed ones
 if type -q uv
