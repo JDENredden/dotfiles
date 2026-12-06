@@ -37,6 +37,10 @@
   - Independent review: native Sonnet 5.5 subagent (different model family from the implementer)
   - Hard, multi-file or retry-after-failure work: native Sonnet 5.5 subagent
 - Keep planning and subtle debugging in the main Claude thread.
+- Delegate only multi-step or multi-file work; do one-liners yourself.
+- Brief each child like a peer: goal, files, what's ruled out, an acceptance command, and what to report (include raw test output).
+- A child's result is a draft: review its diff and run the acceptance command yourself before calling it done.
+- Parallel children must not edit the same files.
 - Parallel implementation tasks: isolation "worktree", one per task.
 - If OpenCode or the model is unavailable, tell me; don't fall back to another provider.
 - Outside T3 (no `delegate_task`): use native subagents per the Models section.
