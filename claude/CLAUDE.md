@@ -33,7 +33,9 @@
 ## Delegation (T3 Code)
 - When the `delegate_task` tool is available (running inside T3 Code), hand off delegable work to OpenCode (providerInstanceId "opencode") instead of native Claude subagents:
   - Mechanical/bulk edits, simple research: opencode/deepseek-v4.1-flash
-  - Implementation, tests, independent review: opencode/deepseek-v4-pro
+  - Implementation, tests: opencode-go/qwen4-max
+  - Independent review: opencode/deepseek-v4-pro (different model family from the implementer)
+  - Hard, multi-file or retry-after-failure work: native Sonnet 5.5 subagent
 - Keep planning and subtle debugging in the main Claude thread.
 - Parallel implementation tasks: isolation "worktree", one per task.
 - If OpenCode or the model is unavailable, tell me; don't fall back to another provider.
