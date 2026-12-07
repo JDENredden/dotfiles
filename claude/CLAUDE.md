@@ -16,26 +16,24 @@
 
 ## Editors
 - Simple edits: cot
-- IDE: zed (Catppuccin Mocha theme, Berkeley Mono font)
+- IDE: zed
 
-## Quick Tasks
-- Put scratch files in ~/scratch
+## Answers
+- Throwaway intermediate files: the session scratchpad. Anything I'll keep or test: ~/scratch
 - Concise answers with brief explanations (not verbose)
 - Skill level: low-to-intermediate coder
 - Explain *why* things work, not just *what* — help me learn
 
 ## Models
-- Main session: `opusplan` — Opus in plan mode for planning, Sonnet 5.5 (high effort) as the orchestrator otherwise. Plan in one go; each switch restarts the prompt cache
-- Advisor: Opus at medium effort; call it before starting a multi-step approach and when stuck. Don't call it just to confirm work is done, or for lookups and one-line edits. Whether it saves money versus running Opus throughout is unproven (Anthropic's cost doc measured pairings at ~2x executor cost for a small gain), so check how often it is consulted
+- Plan in one go; each model switch restarts the prompt cache
+- Advisor: call it before starting a multi-step approach and when stuck. Don't call it just to confirm work is done, or for lookups and one-line edits. Skip it when the main session is already Opus. Mention how many advisor calls you made in the final report
 - Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
-- Effort: `high` default; try `medium` and compare; drop to `low` for quick iteration (fewer advisor calls); avoid `max`
+- My session effort: `high` by default. Set `effort` on a subagent only where a rule here names a level
 
 ## Delegation (T3 Code)
-- When the `delegate_task` tool is available (running inside T3 Code), route delegable work by type (OpenCode models via providerInstanceId "opencode"):
-  - Mechanical/bulk edits, simple research, implementation, tests: opencode-go/deepseek-v4.1-flash (the only OpenCode model to use; not the "-free" variant)
-  - Code review: native Sonnet 5.5 subagent at medium effort (different model family from the implementer)
+- When the `delegate_task` tool is available (running inside T3 Code), route implementation work (mechanical/bulk edits, simple research, implementation, tests) to providerInstanceId "opencode", model exactly `opencode-go/deepseek-v4.1-flash` (my OpenCode Go subscription). Use this ID as written, even though `orchestrator_capabilities` lists `opencode/deepseek-v4.1-flash` first: the `opencode/` IDs are OpenCode Zen, which my account can't use (`model_unavailable`). Never the "-free" variant
 - Escalation when a worker fails or gets stuck:
-  1. Hand it to a native Sonnet 5.5 subagent at medium effort, with the worker's brief, diff and error output.
+  1. Hand it to a native `Agent` with `model: "sonnet"`, `effort: "medium"` (not `delegate_task`), with the worker's brief, diff and error output.
   2. If Sonnet also fails, consult the Opus advisor before trying again.
 - Keep planning and subtle debugging in the main Claude thread.
 - Delegate only multi-step or multi-file work; do one-liners yourself.
@@ -43,9 +41,36 @@
 - A child's result is a draft: review its diff and run the acceptance command yourself before calling it done.
 - Parallel children must not edit the same files.
 - Parallel implementation tasks: isolation "worktree", one per task.
+- Committing is authorized for delegated work (never push):
+  - Each child commits only its own files on its worktree branch.
+  - Before merging, commit your own edits on the base branch, so the base never depends on uncommitted work.
+  - Then merge each branch into the base, run the full test suite on the result, and remove the merged worktrees and branches.
+  - Review fixes after the merge get their own commit; end with a clean `git status`.
 - If OpenCode or the model is unavailable, tell me; don't fall back to another provider.
 - Outside T3 (no `delegate_task`): use native subagents per the Models section.
 
+## Code review
+Two tiers. Run `ruff` and `pytest` first; they're free.
+
+- **Mid-task (small diff, before more work builds on it):** native `Agent` call
+  with `model: "haiku"`. Use the native tool, not `delegate_task`; the model is
+  a parameter, so no other provider is needed. Brief it with the files, "tests
+  already pass; find bugs they miss", and these rules:
+  - read-only, no edits
+  - every finding needs file:line, a concrete failing input, and actual vs
+    expected output, checked with `uv run python -c`
+  - say "no bugs found" instead of padding; no style nitpicks
+  - under 300 words
+- **End of task (merged diff, before reporting done):** `/code-review medium`
+  targeted at everything since the task started (e.g. `<start-sha>..HEAD`), not
+  the bare working tree, which misses committed merges.
+
+Both tiers:
+- Skip the mid-task review for one-liners; the end-of-task review covers them.
+- A finding is a draft until you reproduce it yourself.
+- Fix findings that break the spec, docstring or tests' intent. List the rest in
+  the report; don't fix them unasked (extra "hardening" causes regressions).
+
 ## Code Style
-- Add comments to explain logic
+- Add comments that explain *why*, not *what*
 - Use type hints where useful (skip for tiny scripts)
