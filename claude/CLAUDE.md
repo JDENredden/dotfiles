@@ -32,8 +32,7 @@
 
 ## Delegation (T3 Code)
 - When the `delegate_task` tool is available (running inside T3 Code), route delegable work by type (OpenCode models via providerInstanceId "opencode"):
-  - Mechanical/bulk edits, simple research: opencode/deepseek-v4.1-flash
-  - Implementation, tests: opencode-go/qwen4-max
+  - Mechanical/bulk edits, simple research, implementation, tests: opencode/deepseek-v4.1-flash (the only OpenCode model to use)
   - Independent review: native Sonnet 5.5 subagent (different model family from the implementer)
   - Hard, multi-file or retry-after-failure work: native Sonnet 5.5 subagent
 - Keep planning and subtle debugging in the main Claude thread.
