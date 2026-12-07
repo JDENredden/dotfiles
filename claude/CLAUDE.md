@@ -42,9 +42,9 @@
 - Parallel children must not edit the same files.
 - Parallel implementation tasks: isolation "worktree", one per task.
 - Committing is authorized for delegated work (never push):
-  - Each child commits only its own files on its worktree branch.
-  - Before merging, commit your own edits on the base branch, so the base never depends on uncommitted work.
-  - Then merge each branch into the base, run the full test suite on the result, and remove the merged worktrees and branches.
+  - Each child commits only its own files on its worktree branch. (Children that share one worktree: the parent commits.)
+  - The base is your own task branch, never the main checkout's `main`. Before merging, commit your own edits on it, so the base never depends on uncommitted work.
+  - Then merge each branch into the base, run the full test suite on the result, and remove the merged worktrees and branches you created (never another session's).
   - Review fixes after the merge get their own commit; end with a clean `git status`.
 - If OpenCode or the model is unavailable, tell me; don't fall back to another provider.
 - Outside T3 (no `delegate_task`): use native subagents per the Models section.
@@ -54,22 +54,26 @@ Two tiers. Run `ruff` and `pytest` first; they're free.
 
 - **Mid-task (small diff, before more work builds on it):** native `Agent` call
   with `model: "haiku"`. Use the native tool, not `delegate_task`; the model is
-  a parameter, so no other provider is needed. Brief it with the files, "tests
+  a parameter, so no other provider is needed. Brief it with the files, the
+  worktree path and branch (so it can't review another session's code), "tests
   already pass; find bugs they miss", and these rules:
   - read-only, no edits
   - every finding needs file:line, a concrete failing input, and actual vs
     expected output, checked with `uv run python -c`
   - say "no bugs found" instead of padding; no style nitpicks
   - under 300 words
-- **End of task (merged diff, before reporting done):** `/code-review medium`
-  targeted at everything since the task started (e.g. `<start-sha>..HEAD`), not
-  the bare working tree, which misses committed merges.
+- **End of task (merged diff, before reporting done):** if the project has its
+  own review rule (e.g. `docs/GIT_WORKFLOW.md` rule 4: review by risk, branch
+  against `main`), follow it, including "skipped: <why>". Otherwise
+  `/code-review medium` on the whole branch (or `<start-sha>..HEAD`), not the
+  bare working tree, which misses committed merges.
 
 Both tiers:
 - Skip the mid-task review for one-liners; the end-of-task review covers them.
 - A finding is a draft until you reproduce it yourself.
-- Fix findings that break the spec, docstring or tests' intent. List the rest in
-  the report; don't fix them unasked (extra "hardening" causes regressions).
+- Fix findings that break the spec, docstring or tests' intent, and confirmed
+  real bugs. List the rest in the report; don't fix them unasked (extra
+  "hardening" causes regressions). A project's own rule wins where it differs.
 
 ## Code Style
 - Add comments that explain *why*, not *what*
