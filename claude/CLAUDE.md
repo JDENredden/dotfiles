@@ -37,6 +37,7 @@
 - Do only one-liners yourself. Before your first code edit, check: is this a one-liner? If not, delegate it.
 - Fixes that touch the same file or depend on each other go to one child, done in order; independent fixes go to parallel children.
 - A project rule that limits subagents (e.g. "dependent chains stay in the main session") covers native `Agent` calls, not `delegate_task`.
+- Research goes to `delegate_task` too, including when a skill (e.g. `/research`) says to "spin up a background agent". Read that as `delegate_task`, not a native `Agent`. The brief names the question, the sources to trust and the output file.
 - Brief each child like a peer: goal, files, what's ruled out, an acceptance command, and what to report (include raw test output).
 - A child's result is a *draft*: review its diff and run the acceptance command yourself.
 - Give parallel children disjoint files, and isolation "worktree", one per task.
