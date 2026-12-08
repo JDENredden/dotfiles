@@ -33,8 +33,10 @@
 - Escalation when a worker fails or gets stuck:
   1. Hand it to a native `Agent` with `model: "sonnet"`, `effort: "medium"` (not `delegate_task`), with the worker's brief, diff and error output.
   2. If Sonnet also fails, consult the Opus advisor before trying again.
-- Keep planning and subtle debugging in the main Claude thread.
-- Delegate only multi-step or multi-file work; do one-liners yourself.
+- Delegation is the default for code changes. The main thread diagnoses and plans: read the code, reproduce the bug, find the cause. A child writes the fix, with your diagnosis in its brief. A subtle or numeric bug still gets delegated once you've found the cause; put the reasoning in the brief instead of writing the code yourself.
+- Do only one-liners yourself. Before your first code edit, check: is this a one-liner? If not, delegate it.
+- Fixes that touch the same file or depend on each other go to one child, done in order; independent fixes go to parallel children.
+- A project rule that limits subagents (e.g. "dependent chains stay in the main session") covers native `Agent` calls, not `delegate_task`.
 - Brief each child like a peer: goal, files, what's ruled out, an acceptance command, and what to report (include raw test output).
 - A child's result is a *draft*: review its diff and run the acceptance command yourself.
 - Give parallel children disjoint files, and isolation "worktree", one per task.
