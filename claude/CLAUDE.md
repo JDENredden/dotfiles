@@ -26,7 +26,7 @@
 ## Models
 - Finish planning in a single plan-mode pass (each model switch restarts the prompt cache)
 - Advisor: call it before starting any multi-step approach and when stuck; those are its only uses. Skip it when the main session is already Opus. Mention how many advisor calls you made in the final report
-- Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs)
+- Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs). Keep each task small and single-purpose, and run independent ones in parallel in one message
 
 ## Delegation (T3 Code)
 - When the `delegate_task` tool is available (running inside T3 Code), route implementation work (mechanical/bulk edits, simple research, implementation, tests) to providerInstanceId "opencode", model exactly `opencode-go/deepseek-v4.1-flash` (my OpenCode Go subscription). `orchestrator_capabilities` lists `opencode/deepseek-v4.1-flash` first; that is OpenCode Zen, which my account can't use (`model_unavailable`)
@@ -35,6 +35,8 @@
   2. If Sonnet also fails, consult the Opus advisor before trying again.
 - Delegation is the default for code changes. The main thread diagnoses and plans: read the code, reproduce the bug, find the cause. A child writes the fix, with your diagnosis in its brief. A subtle or numeric bug still gets delegated once you've found the cause; put the reasoning in the brief instead of writing the code yourself.
 - Do only one-liners yourself. Before your first code edit, check: is this a one-liner? If not, delegate it.
+- Split work into many small children, not a few big ones. One child = one outcome you can verify with one command (one bug, one function, one test file, one question). If a brief needs "and" between two outcomes, or the child would touch more than a few files, split it. Big briefs make children wander, skip steps and return diffs that are hard to review.
+- Launch independent children together in one message so they run in parallel. Before delegating, list the pieces and ask which don't depend on each other; fan those out at once instead of one at a time.
 - Fixes that touch the same file or depend on each other go to one child, done in order; independent fixes go to parallel children.
 - A project rule that limits subagents (e.g. "dependent chains stay in the main session") covers native `Agent` calls, not `delegate_task`.
 - Research goes to `delegate_task` too, including when a skill (e.g. `/research`) says to "spin up a background agent". Read that as `delegate_task`, not a native `Agent`. The brief names the question, the sources to trust and the output file.
