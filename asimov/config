@@ -1,2 +1,3 @@
 [sentinels]
 extra = worktrees settings*.json
+extra = worktrees usage-host-id
