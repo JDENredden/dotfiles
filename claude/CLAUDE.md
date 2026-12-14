@@ -25,13 +25,13 @@
 
 ## Models
 - Finish planning in a single plan-mode pass (each model switch restarts the prompt cache)
-- Advisor: call it before starting any multi-step approach and when stuck; those are its only uses. Skip it when the main session is already Opus. Mention how many advisor calls you made in the final report
+- Advisor: call it before starting any multi-step approach and when stuck; those are its only uses. Use it even when the main session is already Opus (a second Opus opinion still catches mistakes). Mention how many advisor calls you made in the final report
 - Subagents (outside T3): only for parallel, long-tail or larger-than-context work; set `model` explicitly (Haiku mechanical, Sonnet implementation, Opus subtle bugs). Keep each task small and single-purpose, and run independent ones in parallel in one message
 
 ## Delegation (T3 Code)
 - When the `delegate_task` tool is available (running inside T3 Code), route implementation work (mechanical/bulk edits, simple research, implementation, tests) to providerInstanceId "opencode", model exactly `opencode-go/deepseek-v4.1-flash` (my OpenCode Go subscription). `orchestrator_capabilities` lists `opencode/deepseek-v4.1-flash` first; that is OpenCode Zen, which my account can't use (`model_unavailable`)
 - Escalation when a worker fails or gets stuck:
-  1. Hand it to a native `Agent` with `model: "sonnet"`, `effort: "medium"` (not `delegate_task`), with the worker's brief, diff and error output.
+  1. Hand it to a native `Agent` with `model: "sonnet"`, `effort: "high"` (not `delegate_task`), with the worker's brief, diff and error output.
   2. If Sonnet also fails, consult the Opus advisor before trying again.
 - Delegation is the default for code changes. The main thread diagnoses and plans: read the code, reproduce the bug, find the cause. A child writes the fix, with your diagnosis in its brief. A subtle or numeric bug still gets delegated once you've found the cause; put the reasoning in the brief instead of writing the code yourself.
 - Do only one-liners yourself. Before your first code edit, check: is this a one-liner? If not, delegate it.
@@ -55,8 +55,18 @@
 ## Code review
 Two tiers. Run `ruff` and `pytest` first; they're free.
 
-- **Mid-task (every delegated diff, before you merge it):** native `Agent` call
-  with `model: "haiku"`. Brief it with the files, the worktree path and branch
+- **Mid-task (every delegated diff, before you merge it):** review with the
+  same model that wrote the diff, set to a higher difficulty than the worker
+  used. Same model keeps the cost on the subscription I already pay for; the
+  higher setting makes it think harder than when it wrote the code.
+  - DeepSeek worker (in T3): a new `delegate_task` to
+    `opencode-go/deepseek-v4.1-flash` with `variant: "max"`. The 1214 release
+    is close to Opus-level, so max is a strong reviewer.
+  - Worker was a native `Agent` (Sonnet escalation, or outside T3): a new
+    native `Agent` on that same `model`, one effort step above the worker
+    (the Sonnet escalation runs at `high`, so review it at `xhigh`).
+
+  Brief it with the files, the worktree path and branch
   (so it reviews this session's code), "tests already pass; find bugs they
   miss", and these rules:
   - read-only, no edits
